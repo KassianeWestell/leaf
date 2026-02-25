@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaf App — Design Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #1B4332;
+    --green-700: #2D6A4F;
+    --green-500: #40916C;
+    --green-400: #52B788;
+    --green-300: #74C69D;
+    --green-200: #95D5B2;
+    --green-100: #B7E4C7;
+    --green-50:  #D8F3DC;
+    --green-10:  #F0FFF4;
+    --cream:     #FAFFF8;
+    --text-dark: #1a2e22;
+    --text-mid:  #4a6b55;
+    --text-light: #8aad96;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--green-900) 0%, var(--green-700) 55%, var(--green-500) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-leaf {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background-image: url('assets/landing_bg.png');
+    background-size: cover;
+    opacity: 0.06;
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+  }
+
+  .hero-bg-leaf2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background-image: url('assets/landing_bg.png');
+    background-size: cover;
+    opacity: 0.04;
+    bottom: -80px;
+    left: -60px;
+    border-radius: 50%;
+  }
+
+  .hero-logo {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-logo img {
+    width: 64px;
+    height: 64px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .hero-tagline {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 24px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 16px 36px;
+    background: #fff;
+    color: var(--green-900);
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(45,106,79,0.1);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-brand img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .nav-brand span {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-900);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-tab {
+    padding: 6px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+  }
+
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--green-50);
+    color: var(--green-700);
+    font-weight: 600;
+  }
+
+  /* ── SCREENS SECTION ── */
+  .screens-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--green-400);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--green-900);
+    text-align: center;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 560px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+  }
+
+  /* Screen tabs */
+  .screen-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .screen-tab {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--green-100);
+    background: #fff;
+    color: var(--text-mid);
+    transition: all 0.2s;
+  }
+
+  .screen-tab:hover {
+    border-color: var(--green-300);
+    color: var(--green-700);
+  }
+
+  .screen-tab.active {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+  }
+
+  /* Screen viewer */
+  .screen-viewer {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .screen-frame-wrapper {
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .screen-iframe-container {
+    width: 390px;
+    height: 844px;
+    border-radius: 48px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.2), 0 0 0 10px #1a1a1a, 0 0 0 12px #333;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .screen-iframe-container:hover {
+    transform: scale(1.02) translateY(-4px);
+  }
+
+  .screen-iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Screen info panel */
+  .screen-info {
+    flex: 1;
+    max-width: 440px;
+    padding-top: 40px;
+  }
+
+  .screen-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-400);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .screen-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green-900);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .screen-description {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  /* Design notes */
+  .design-notes {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid var(--green-50);
+    margin-bottom: 24px;
+  }
+
+  .design-notes h4 {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-400);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .design-note-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .design-note-item:last-child { margin-bottom: 0; }
+
+  .note-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-400);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .note-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  /* Activity tags */
+  .activity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .activity-tag {
+    background: var(--green-10);
+    border: 1px solid var(--green-100);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--green-700);
+    font-weight: 500;
+  }
+
+  /* ── ACTIVITIES SECTION ── */
+  .activities-section {
+    background: linear-gradient(180deg, var(--green-900) 0%, var(--green-700) 100%);
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .activities-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+  }
+
+  .activities-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .activities-section .section-eyebrow { color: var(--green-300); }
+  .activities-section .section-title { color: #fff; }
+  .activities-section .section-desc { color: rgba(255,255,255,0.6); }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .activity-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 22px 20px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .activity-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.13);
+  }
+
+  .activity-card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .activity-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .activity-card-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .activity-card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* ── DESIGN SYSTEM ── */
+  .design-system-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .color-palette {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .color-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .swatch-block {
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  .swatch-label {
+    font-size: 11px;
+    color: var(--text-mid);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .swatch-hex {
+    font-size: 10px;
+    color: var(--text-light);
+    font-family: monospace;
+  }
+
+  .typography-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .type-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--green-50);
+  }
+
+  .type-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-400);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .type-sample-serif {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--green-900);
+    line-height: 1.2;
+  }
+
+  .type-sample-sans {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .type-meta {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-900);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+
+  .footer-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .screen-viewer {
+      flex-direction: column;
+      align-items: center;
+    }
+    .screen-info {
+      max-width: 390px;
+      padding-top: 24px;
+    }
+    .screen-iframe-container {
+      width: 320px;
+      height: 693px;
+      border-radius: 40px;
+    }
+    .screen-iframe-container iframe {
+      transform: scale(0.82);
+      transform-origin: top left;
+      width: 390px;
+      height: 844px;
+    }
+    .typography-row { grid-template-columns: 1fr; }
+    .nav-tabs { display: none; }
+  }
+
+  /* Transition for screen switching */
+  .screen-panel {
+    display: none;
+  }
+  .screen-panel.active {
+    display: flex;
+  }
+
+  /* Fade animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen-panel.active {
+    animation: fadeIn 0.35s ease forwards;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-leaf"></div>
+  <div class="hero-bg-leaf2"></div>
+
+  <div class="hero-logo">
+    <img src="assets/ginkgo_logo.png" alt="Leaf Logo">
+  </div>
+
+  <h1 class="hero-title">Leaf</h1>
+  <p class="hero-tagline">Your mindful break companion</p>
+  <p class="hero-desc">A curated micro-break app for busy professionals — designed to help you disconnect, recharge, and return to work refreshed and rejuvenated.</p>
+
+  <div class="hero-pills">
+    <span class="hero-pill">5–20 minute breaks</span>
+    <span class="hero-pill">Personalised to your passions</span>
+    <span class="hero-pill">Ginkgo leaf symbol</span>
+    <span class="hero-pill">Shades of green palette</span>
+    <span class="hero-pill">5 screen designs</span>
+  </div>
+
+  <a href="#screens" class="hero-cta">Explore the Designs ↓</a>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <img src="assets/ginkgo_logo.png" alt="Leaf">
+      <span>Leaf</span>
+    </div>
+    <div class="nav-tabs">
+      <a href="#screens" class="nav-tab">Screens</a>
+      <a href="#activities" class="nav-tab">Activities</a>
+      <a href="#design-system" class="nav-tab">Design System</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SCREENS SECTION -->
+<section class="screens-section" id="screens">
+  <div class="section-eyebrow">Design Mock-ups</div>
+  <h2 class="section-title">Five Screens, One Experience</h2>
+  <p class="section-desc">Each screen guides the user through a seamless journey — from first impression to a personalised, restorative break.</p>
+
+  <!-- Screen tabs -->
+  <div class="screen-tabs">
+    <button class="screen-tab active" onclick="showScreen(1, this)">Screen 1 — Landing</button>
+    <button class="screen-tab" onclick="showScreen(2, this)">Screen 2 — Duration</button>
+    <button class="screen-tab" onclick="showScreen(3, this)">Screen 3 — Passions</button>
+    <button class="screen-tab" onclick="showScreen(4, this)">Screen 4 — Activity</button>
+    <button class="screen-tab" onclick="showScreen(5, this)">Screen 5 — Alt Design</button>
+  </div>
+
+  <!-- Screen 1 -->
+  <div class="screen-panel active" id="panel-1">
+    <div class="screen-viewer">
+      <div class="screen-frame-wrapper">
+        <div class="screen-iframe-container">
+          <iframe src="screens/screen1_landing.html" title="Screen 1: Landing Page" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="screen-info">
+        <div class="screen-number">Screen 01 of 05</div>
+        <h3 class="screen-name">App Landing Page</h3>
+        <p class="screen-description">The first impression of Leaf. A calming, nature-inspired landing page that communicates the app's core promise: a mindful break for the busy professional. Watercolour ginkgo leaves frame the composition, while the bold Playfair Display wordmark anchors the brand identity. The two-button CTA structure allows both new and returning users to navigate immediately.</p>
+        <div class="design-notes">
+          <h4>Design Decisions</h4>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Watercolour ginkgo background</strong> — evokes calm and nature without overwhelming the content hierarchy.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Playfair Display serif</strong> — conveys sophistication and calm, contrasting with the utilitarian Inter for body text.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Feature pills</strong> — quickly communicate key value propositions without requiring the user to read paragraphs.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Forest green gradient CTA</strong> — draws the eye to the primary action while maintaining the brand palette.</div>
+          </div>
+        </div>
+        <div class="activity-tags">
+          <span class="activity-tag">Onboarding</span>
+          <span class="activity-tag">Brand Identity</span>
+          <span class="activity-tag">CTA Design</span>
+          <span class="activity-tag">Nature Aesthetic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen-panel" id="panel-2">
+    <div class="screen-viewer">
+      <div class="screen-frame-wrapper">
+        <div class="screen-iframe-container">
+          <iframe src="screens/screen2_duration.html" title="Screen 2: Duration" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="screen-info">
+        <div class="screen-number">Screen 02 of 05</div>
+        <h3 class="screen-name">Break Duration Selection</h3>
+        <p class="screen-description">The user selects how long their break will be — 5, 10, 15, or 20 minutes. A deep forest green header creates a sense of immersion and separation from the work environment, while the white bottom sheet presents the four options in a clear 2×2 grid. The selected duration is visually confirmed with a checkmark, and a contextual preview shows what activities fit within the chosen time window.</p>
+        <div class="design-notes">
+          <h4>Design Decisions</h4>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Bottom sheet pattern</strong> — a familiar mobile UI convention that feels native and reduces cognitive load.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Large Playfair numerals</strong> — the duration number is the hero element, making the choice feel deliberate and significant.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Contextual activity preview</strong> — immediately shows what the user will get, reducing drop-off by setting expectations.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Personalised greeting</strong> — "Good morning, Alex" creates a sense of intimacy and routine.</div>
+          </div>
+        </div>
+        <div class="activity-tags">
+          <span class="activity-tag">Input Selection</span>
+          <span class="activity-tag">Bottom Sheet</span>
+          <span class="activity-tag">Personalisation</span>
+          <span class="activity-tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen-panel" id="panel-3">
+    <div class="screen-viewer">
+      <div class="screen-frame-wrapper">
+        <div class="screen-iframe-container">
+          <iframe src="screens/screen3_preferences.html" title="Screen 3: Preferences" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="screen-info">
+        <div class="screen-number">Screen 03 of 05</div>
+        <h3 class="screen-name">Passions & Preferences</h3>
+        <p class="screen-description">A rich onboarding screen that collects the user's passions (History, Dance, Music, Literature, etc.), preferred content format (Writing, Reading, Listening, Playing), and whether they'd like to connect their social network to share breaks with friends. The progress bar at the top keeps the user oriented within the onboarding flow, while the social toggle card uses a premium dark green treatment to signal an optional but valuable feature.</p>
+        <div class="design-notes">
+          <h4>Design Decisions</h4>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Two-state tag system</strong> — dark green for primary selections, light green for secondary, creating a clear visual hierarchy of preferences.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Content format cards</strong> — icon + label + subtitle format makes each option immediately scannable.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Social connect dark card</strong> — the inverted colour treatment signals this is a premium/optional feature without being intrusive.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Progress indicator</strong> — reduces anxiety about onboarding length and encourages completion.</div>
+          </div>
+        </div>
+        <div class="activity-tags">
+          <span class="activity-tag">Onboarding</span>
+          <span class="activity-tag">Preference Tags</span>
+          <span class="activity-tag">Social Features</span>
+          <span class="activity-tag">Personalisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen-panel" id="panel-4">
+    <div class="screen-viewer">
+      <div class="screen-frame-wrapper">
+        <div class="screen-iframe-container">
+          <iframe src="screens/screen4_activity.html" title="Screen 4: Activity" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="screen-info">
+        <div class="screen-number">Screen 04 of 05</div>
+        <h3 class="screen-name">"Take a Leaf Out of My Book"</h3>
+        <p class="screen-description">The centrepiece of the Leaf experience. The app completes its signature phrase — "Take a leaf out of my book today and… read a short story, then play a word association game." The full-bleed dark green background creates a complete visual break from the user's work environment. The activity sequence is presented as a clear two-step journey, with a primary action card and a secondary card, both showing duration and category tags.</p>
+        <div class="design-notes">
+          <h4>Design Decisions</h4>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Full-bleed dark green immersion</strong> — signals a complete departure from the work context; the user is now in "break mode".</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Italic mint green highlight</strong> — the activity recommendation is typographically emphasised to feel like a personal suggestion from a friend.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Glassmorphism activity cards</strong> — frosted glass cards feel modern and premium against the dark background.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Shuffle button</strong> — gives the user agency to regenerate a different suggestion without leaving the screen.</div>
+          </div>
+        </div>
+        <div class="activity-tags">
+          <span class="activity-tag">Core Feature</span>
+          <span class="activity-tag">Immersive Design</span>
+          <span class="activity-tag">Activity Sequence</span>
+          <span class="activity-tag">Glassmorphism</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen-panel" id="panel-5">
+    <div class="screen-viewer">
+      <div class="screen-frame-wrapper">
+        <div class="screen-iframe-container">
+          <iframe src="screens/screen5_activity_alt.html" title="Screen 5: Alt Activity" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="screen-info">
+        <div class="screen-number">Screen 05 of 05</div>
+        <h3 class="screen-name">Activity Screen — Alt Design</h3>
+        <p class="screen-description">An alternative iteration of Screen 4, reimagined as a home dashboard rather than a pure immersion screen. This version retains the signature "Take a leaf out of my book" card as a hero element, but surrounds it with a richer ecosystem: horizontally scrollable "More for you" activity cards, a live friends activity feed, a streak badge, and a bottom navigation bar. This design is suited for returning users who want to explore beyond the curated suggestion.</p>
+        <div class="design-notes">
+          <h4>Design Decisions</h4>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Light background with dark hero card</strong> — creates a strong focal point while keeping the overall screen feel approachable and less intense than Screen 4.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Streak badge</strong> — gamification element that encourages daily habit formation without being aggressive.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Horizontal scroll activity row</strong> — allows discovery of additional content without disrupting the primary recommendation hierarchy.</div>
+          </div>
+          <div class="design-note-item">
+            <div class="note-dot"></div>
+            <div class="note-text"><strong>Friends activity feed</strong> — social proof and community features that make breaks feel shared and less isolating.</div>
+          </div>
+        </div>
+        <div class="activity-tags">
+          <span class="activity-tag">Dashboard View</span>
+          <span class="activity-tag">Social Feed</span>
+          <span class="activity-tag">Gamification</span>
+          <span class="activity-tag">Discovery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES SECTION -->
+<section class="activities-section" id="activities">
+  <div class="activities-inner">
+    <div class="section-eyebrow">Activity Library</div>
+    <h2 class="section-title">Breaks for Every Passion</h2>
+    <p class="section-desc">Leaf curates activities across a wide range of interests and content formats — ensuring every break feels personal and restorative.</p>
+
+    <div class="activities-grid">
+      <div class="activity-card">
+        <div class="activity-card-icon">💬</div>
+        <div class="activity-card-title">Word Association Game</div>
+        <div class="activity-card-desc">A fast-paced word chain game that sparks lateral thinking and gives the analytical mind a playful rest.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Game</span>
+          <span class="meta-chip">Language</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">📖</div>
+        <div class="activity-card-title">Short Story Reading</div>
+        <div class="activity-card-desc">A curated micro-fiction piece — from historical fiction to contemporary literary shorts — matched to your reading preferences.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Reading</span>
+          <span class="meta-chip">Literature</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">✍️</div>
+        <div class="activity-card-title">Resilience Prompt</div>
+        <div class="activity-card-desc">A reflective writing prompt designed to build mental resilience. Write one paragraph before returning to work.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">10 min</span>
+          <span class="meta-chip">Writing</span>
+          <span class="meta-chip">Wellbeing</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🔢</div>
+        <div class="activity-card-title">Daily Sudoku</div>
+        <div class="activity-card-desc">A fresh Sudoku puzzle every day — three difficulty levels to match your energy and available time.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">10 min</span>
+          <span class="meta-chip">Puzzle</span>
+          <span class="meta-chip">Logic</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🎧</div>
+        <div class="activity-card-title">Podcast Clip</div>
+        <div class="activity-card-desc">A handpicked 5-minute podcast segment on topics from science to jazz history, matched to your passions.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Listening</span>
+          <span class="meta-chip">Knowledge</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🎬</div>
+        <div class="activity-card-title">Educational Video Clip</div>
+        <div class="activity-card-desc">A short documentary or explainer clip — from ancient civilisations to modern dance — curated for your interests.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5–10 min</span>
+          <span class="meta-chip">Video</span>
+          <span class="meta-chip">Learning</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🟩</div>
+        <div class="activity-card-title">Wordle Variant</div>
+        <div class="activity-card-desc">A themed word-guessing game with categories like Music, History, or Science — a satisfying daily ritual.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Word Game</span>
+          <span class="meta-chip">Daily</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🖊️</div>
+        <div class="activity-card-title">Creative Writing Prompt</div>
+        <div class="activity-card-desc">An open-ended creative prompt — write a scene, a poem, or a character sketch. No rules, just expression.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">10 min</span>
+          <span class="meta-chip">Writing</span>
+          <span class="meta-chip">Creative</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🎵</div>
+        <div class="activity-card-title">Music History Deep Dive</div>
+        <div class="activity-card-desc">Explore the story behind a landmark album, a musical movement, or a forgotten composer — paired with a listening clip.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">10 min</span>
+          <span class="meta-chip">Reading + Audio</span>
+          <span class="meta-chip">Music</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🧘</div>
+        <div class="activity-card-title">Guided Breathing Exercise</div>
+        <div class="activity-card-desc">A simple, science-backed breathing sequence to lower cortisol and restore focus — no experience required.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Mindfulness</span>
+          <span class="meta-chip">Wellbeing</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">🗺️</div>
+        <div class="activity-card-title">History Trivia Sprint</div>
+        <div class="activity-card-desc">Five rapid-fire questions on a historical era or event — from ancient Rome to the Space Race.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Quiz</span>
+          <span class="meta-chip">History</span>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card-icon">💃</div>
+        <div class="activity-card-title">Dance Culture Snapshot</div>
+        <div class="activity-card-desc">A short video or illustrated article on a dance form — from Flamenco origins to the history of hip-hop.</div>
+        <div class="activity-card-meta">
+          <span class="meta-chip">5 min</span>
+          <span class="meta-chip">Video / Reading</span>
+          <span class="meta-chip">Dance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="design-system-section" id="design-system">
+  <div class="section-eyebrow">Design System</div>
+  <h2 class="section-title">Colour & Typography</h2>
+  <p class="section-desc">The Leaf visual language is built on a cohesive palette of greens and a dual-typeface system that balances warmth with clarity.</p>
+
+  <div class="color-palette">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#1B4332;"></div>
+      <div class="swatch-label">Forest</div>
+      <div class="swatch-hex">#1B4332</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#2D6A4F;"></div>
+      <div class="swatch-label">Deep Green</div>
+      <div class="swatch-hex">#2D6A4F</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#40916C;"></div>
+      <div class="swatch-label">Fern</div>
+      <div class="swatch-hex">#40916C</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#52B788;"></div>
+      <div class="swatch-label">Sage</div>
+      <div class="swatch-hex">#52B788</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#74C69D;"></div>
+      <div class="swatch-label">Mint</div>
+      <div class="swatch-hex">#74C69D</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#95D5B2;"></div>
+      <div class="swatch-label">Pale Mint</div>
+      <div class="swatch-hex">#95D5B2</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#B7E4C7; border: 1px solid #e0e0e0;"></div>
+      <div class="swatch-label">Mist</div>
+      <div class="swatch-hex">#B7E4C7</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#D8F3DC; border: 1px solid #e0e0e0;"></div>
+      <div class="swatch-label">Dew</div>
+      <div class="swatch-hex">#D8F3DC</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#F0FFF4; border: 1px solid #e0e0e0;"></div>
+      <div class="swatch-label">Cloud</div>
+      <div class="swatch-hex">#F0FFF4</div>
+    </div>
+  </div>
+
+  <div class="typography-row">
+    <div class="type-card">
+      <div class="type-label">Display & Headings</div>
+      <div class="type-sample-serif">Playfair Display</div>
+      <div class="type-meta">Serif · Weights 400, 600, 700 · Used for app name, headlines, and the signature "Take a leaf" phrase</div>
+    </div>
+    <div class="type-card">
+      <div class="type-label">Body & UI Text</div>
+      <div class="type-sample-sans">Inter — clean, modern, highly legible at small sizes. Used for all body copy, labels, buttons, and metadata across the app.</div>
+      <div class="type-meta">Sans-serif · Weights 300, 400, 500, 600 · Used for all body and UI elements</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="assets/ginkgo_logo.png" alt="Leaf">
+    <span>Leaf</span>
+  </div>
+  <p class="footer-text">Design prompt and mock-ups for the Leaf app.<br>Step away. Come back better.</p>
+</footer>
+
+<script>
+  function showScreen(num, btn) {
+    // Hide all panels
+    document.querySelectorAll('.screen-panel').forEach(p => p.classList.remove('active'));
+    // Deactivate all tabs
+    document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active'));
+    // Show selected
+    document.getElementById('panel-' + num).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Highlight nav tabs on scroll
+  const sections = ['screens', 'activities', 'design-system'];
+  const navLinks = document.querySelectorAll('.nav-tab');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) {
+        current = id;
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
